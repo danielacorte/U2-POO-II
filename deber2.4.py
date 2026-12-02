@@ -29,7 +29,7 @@ txt_direccion.setPlaceholderText("Ingrese su Dirección ")
 txt_direccion.setMaximumHeight(60)
 #8 QComboBox tipo de cuenta
 cmb_tipo_cuenta=QComboBox()
-cmb_tipo_cuenta.addItems(["Seleccione una opcion","Ahorros", "Corriente"])
+cmb_tipo_cuenta.addItems(["Seleccione una opcion","Ahorros","Plazo Fijo", "Corriente"])
 #9-10 QCheckBox y QRadioButton 
 chk_terminos=QCheckBox("Acepto términos y condiciones")
 rb_masculino=QRadioButton("Masculino")
