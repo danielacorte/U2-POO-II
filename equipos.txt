@@ -1,0 +1,5 @@
+1,Laptop,650.0,8
+2,Proyector,420.0,3
+3,Kit Arduino,35.0,12
+4,Celular,34.0,11
+5,Audifonos,12.5,4
