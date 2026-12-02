@@ -56,8 +56,8 @@ fila_botones.addWidget(btn_limpiar)
 columna.addLayout(fila_botones)
 #13 QTableWidget en 7 columnas
 tabla = QTableWidget(0, 7)
-tabla.setHorizontalHeaderLabels(["Cédula", "Nombre", "Tipo de cuenta",
-                                 "Género","Celular", "Dirección", "Acepta términos"])
+tabla.setHorizontalHeaderLabels(["Cédula", "Nombre", "Tipo de cuenta","Género","Celular", 
+                                 "Dirección", "Acepta términos"])
 columna.addWidget(tabla)
 # 15 · limpiar_formulario()
 def limpiar_formulario():
@@ -66,7 +66,7 @@ def limpiar_formulario():
     txt_direccion.clear()
     txt_celular.clear()
     cmb_tipo_cuenta.setCurrentIndex(0)
-    rb_masculino.setAutoExclusive(False)   # para poder desmarcar ambos
+    rb_masculino.setAutoExclusive(False)   
     rb_femenino.setAutoExclusive(False)
     rb_masculino.setChecked(False)
     rb_femenino.setChecked(False)
@@ -90,16 +90,13 @@ def guardar_socio():
         terminos="Si"
     else:
         terminos="No"
-
-    # 2 · Validar (si falla: warning y return)
+    # 2 · Validar 
     if (cedula == "" or nombre == "") or celular == "":
-        QMessageBox.warning(ventana, "Advertencia",
-                            "Ingrese la cédula, el nombre y su numero de celular")
+        QMessageBox.warning(ventana, "Advertencia", "Ingrese la cédula, el nombre y su numero de celular")
         return
     if genero == "":
         QMessageBox.warning(ventana, "Advertencia", "Escoja el género")
         return
-    
     # 3 · Guardar
     fila = tabla.rowCount()
     tabla.insertRow(fila)
@@ -111,8 +108,7 @@ def guardar_socio():
     tabla.setItem(fila, 5, QTableWidgetItem(celular))
     tabla.setItem(fila, 6, QTableWidgetItem(terminos))
     # 4 · Confirmar y 5 · Limpiar
-    QMessageBox.information(ventana, "Correcto",
-                            "Socio guardado correctamente")
+    QMessageBox.information(ventana, "Correcto", "Socio guardado correctamente")
     limpiar_formulario()
 # 16 · clicked.connect
 btn_guardar.clicked.connect(guardar_socio)
