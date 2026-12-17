@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>VentanaEquipos</class>
+ <widget class="QMainWindow" name="VentanaEquipos">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1120</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>TEC Azuay - Préstamo de equipos del laboratorio</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="layoutPrincipal">
+    <item>
+     <widget class="QFrame" name="cabecera">
+      <layout class="QHBoxLayout" name="layoutCabecera">
+       <item>
+        <widget class="QLabel" name="label">
+         <property name="text">
+          <string>logo    </string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="titulos">
+         <item>
+          <widget class="QLabel" name="lblTitulo">
+           <property name="text">
+            <string>Préstamo de equipos del laboratorio</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lbl_subtitulo">
+           <property name="text">
+            <string>Registre equipos, preste y controle las devoluciones</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="espacio">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="layoutCuerpo">
+      <item>
+       <layout class="QVBoxLayout" name="layoutIzquierda">
+        <item>
+         <widget class="QFrame" name="tarjeta_equipo">
+          <layout class="QVBoxLayout" name="layoutTarjetaEquipo">
+           <item>
+            <widget class="QLabel" name="lbl_seccion_equipo">
+             <property name="text">
+              <string>Registrar equipo</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QFormLayout" name="formEquipo">
+             <item row="0" column="0">
+              <widget class="QLabel" name="lblTipo">
+               <property name="text">
+                <string>Nombre:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QLineEdit" name="txt_tipo">
+               <property name="placeholderText">
+                <string>Ej.: Router</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="lblValor">
+               <property name="text">
+                <string>Valor reposición:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QDoubleSpinBox" name="spn_valor">
+               <property name="prefix">
+                <string>$ </string>
+               </property>
+               <property name="maximum">
+                <double>100000.000000000000000</double>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="lblDisp">
+               <property name="text">
+                <string>Disponibles:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QSpinBox" name="spn_disponibles">
+               <property name="maximum">
+                <number>9999</number>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="botones_equipo">
+             <item>
+              <spacer name="espacio2">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_limpiar_equipo">
+               <property name="text">
+                <string>Limpiar</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_registrar">
+               <property name="text">
+                <string>Guardar</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="tarjeta_prestamo">
+          <layout class="QVBoxLayout" name="layoutTarjetaPrestamo">
+           <item>
+            <widget class="QLabel" name="lbl_seccion_prestamo">
+             <property name="text">
+              <string>Prestar equipo</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QFormLayout" name="formPrestamo">
+             <item row="0" column="0">
+              <widget class="QLabel" name="lblEquipo">
+               <property name="text">
+                <string>Equipo:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QComboBox" name="cmb_equipo"/>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="lblCantidad">
+               <property name="text">
+                <string>Cantidad:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QSpinBox" name="spn_cantidad">
+               <property name="maximum">
+                <number>9999</number>
+               </property>
+               <property name="value">
+                <number>1</number>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="lblEstudiante">
+               <property name="text">
+                <string>Estudiante:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QLineEdit" name="txt_estudiante">
+               <property name="placeholderText">
+                <string>Ej.: Ana Pérez</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="botones_prestamo">
+             <item>
+              <spacer name="espacio3">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_limpiar_prestamo">
+               <property name="text">
+                <string>Limpiar</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_prestar">
+               <property name="text">
+                <string>Prestar</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="espacio4">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QTabWidget" name="tabs">
+        <property name="currentIndex">
+         <number>0</number>
+        </property>
+        <widget class="QWidget" name="tabEquipos">
+         <attribute name="title">
+          <string>Equipos</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="layoutTabEquipos">
+          <item>
+           <layout class="QHBoxLayout" name="layoutBuscar">
+            <item>
+             <widget class="QLineEdit" name="txt_buscar">
+              <property name="placeholderText">
+               <string>Buscar equipo por nombre...</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_buscar">
+              <property name="text">
+               <string>Buscar</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_ver_todos">
+              <property name="text">
+               <string>Ver todos</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_tabla_equipos">
+            <property name="text">
+             <string>Equipos registrados</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="tabla_equipos"/>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="tabPrestamos">
+         <attribute name="title">
+          <string>Préstamos</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="layoutTabPrestamos">
+          <item>
+           <widget class="QLabel" name="lbl_tabla_prestamos">
+            <property name="text">
+             <string>Préstamos realizados</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="tabla_prestamos"/>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="acciones_tabla">
+            <item>
+             <spacer name="espacio5">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_devolver">
+              <property name="enabled">
+               <bool>false</bool>
+              </property>
+              <property name="text">
+               <string>Devolver / anular seleccionado</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="tabReporte">
+         <attribute name="title">
+          <string>Reporte general</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="layoutTabReporte">
+          <item>
+           <widget class="QPlainTextEdit" name="txt_reporte">
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
