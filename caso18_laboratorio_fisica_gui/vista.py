@@ -1,4 +1,3 @@
-# vista.py - carga ventana.ui (hecha en Qt Designer), pide y muestra datos
 import os
 from PyQt6 import uic
 from PyQt6.QtWidgets import QMainWindow, QTableWidgetItem, QMessageBox, QDialog, QVBoxLayout
@@ -9,16 +8,14 @@ CARPETA = os.path.dirname(os.path.abspath(__file__))
 class Vista(QMainWindow):
     def __init__(self):
         super().__init__()
-        uic.loadUi(os.path.join(CARPETA, "ventana.ui"), self)  # crea los widgets del .ui
+        uic.loadUi(os.path.join(CARPETA, "ventana.ui"), self)  
 
-    # ----- pedir datos (antes eran input) -----
     def pedir_registro(self):
         return self.txt_nombre.text(), self.txt_marca.text(), self.spn_unidades.value()
 
     def pedir_operacion(self):
         return self.spn_codigo.value(), self.spn_cantidad.value()
 
-    # ----- mostrar (antes eran print) -----
     def mostrar(self, lista):
         self.tabla.setRowCount(len(lista))
         for fila, e in enumerate(lista):
@@ -41,7 +38,6 @@ class Vista(QMainWindow):
         r = QMessageBox.question(self, "Confirmar", texto)
         return r == QMessageBox.StandardButton.Yes
 
-    # ----- gráfico (tema 2.5) -----
     def mostrar_grafico(self, lista):
         try:
             import plotly.graph_objects as go

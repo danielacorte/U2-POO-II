@@ -1,10 +1,8 @@
-# main.py - crea el modelo, la vista y el controlador, y abre la ventana
 import sys
 try:
-    # QtWebEngine debe importarse ANTES de crear QApplication (lo usa el gráfico)
-    from PyQt6 import QtWebEngineWidgets  # noqa: F401
+    from PyQt6 import QtWebEngineWidgets 
 except ImportError:
-    pass  # sin PyQt6-WebEngine el botón de gráfico solo muestra un aviso
+    pass  
 from PyQt6.QtWidgets import QApplication
 from modelo import GestorEquipo
 from vista import Vista
