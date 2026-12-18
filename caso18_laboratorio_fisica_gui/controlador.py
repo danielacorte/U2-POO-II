@@ -1,14 +1,11 @@
-# controlador.py - conecta cada botón con un método (señal -> slot)
-
-
 class Controlador:
     def __init__(self, modelo, vista):
         self.modelo = modelo
         self.vista = vista
-        self.vista.btn_registrar.clicked.connect(self.registrar)   # antes: opción 1
-        self.vista.btn_prestar.clicked.connect(self.prestar)       # antes: opción 3
+        self.vista.btn_registrar.clicked.connect(self.registrar)   
+        self.vista.btn_prestar.clicked.connect(self.prestar)      
         self.vista.btn_grafico.clicked.connect(self.ver_grafico)
-        self.vista.mostrar(self.modelo.equipos)                    # antes: opción 2
+        self.vista.mostrar(self.modelo.equipos)                    
 
     def registrar(self):
         try:
